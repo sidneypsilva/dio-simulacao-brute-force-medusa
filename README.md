@@ -48,7 +48,6 @@ Para executar testes rápidos, controlados e sem sobrecarga nas máquinas virtua
 * **`wordlists/users.txt`:** `user`, `msfadmin`, `admin`, `nadmin`, `root`, `cavaki`
 * **`wordlists/pass.txt`:** `123456`, `ppassword`, `password`, `admin`, `msfadmin`, `admin5639`
 
-<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3-Wordlists1e8.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3%20-%20Wordlists1e8.png?raw=true)" alt="Construção das Wordlists" width="850">
 <img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3-Wordlists1e8.png?raw=true" alt="Construção das Wordlists" width="850">
 ---
 
@@ -60,12 +59,12 @@ Para executar testes rápidos, controlados e sem sobrecarga nas máquinas virtua
   `medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 6`
 * **Resultado:** O Medusa identificou a credencial válida `msfadmin` / `msfadmin` (`[SUCCESS]`):
 
-<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/4%20-%20Medusauserelogin%20_FTP.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/4%20-%20Medusauserelogin%20_FTP.png?raw=true)" alt="Brute Force FTP com Medusa" width="850">
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/4-Medusauserelogin_FTP.png?raw=true" alt="Construção das Wordlists" width="850">
+
 
 * **Validação de Acesso:** O acesso foi confirmado conectando diretamente ao servidor via cliente FTP (`ftp 192.168.56.101`), obtendo a resposta `230 Login successful.`:
 
-<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/5%20-%20acessoaoFTP_medusa.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/5%20-%20acessoaoFTP_medusa.png?raw=true)" alt="Validação de Acesso FTP" width="850">
-
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/5-acessoaoFTP_medusa.png?raw=true" alt="Construção das Wordlists" width="850">
 ---
 
 ### Cenário B — Ataques de Força Bruta em Formulários de Login Web (DVWA — Porta 80)
@@ -73,16 +72,17 @@ Para executar testes rápidos, controlados e sem sobrecarga nas máquinas virtua
 #### 1. Inspeção do Formulário e Parâmetros HTTP
 Utilizando o *DevTools* do navegador (`Network` > `Request` > `Form data`), foram mapeados os campos exatos enviados pelo formulário do DVWA (`username`, `password` e `Login=Login`), bem como o comportamento de redirecionamento `HTTP 302`:
 
-<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/6%20-%20medusa_SITEDVWA.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/6%20-%20medusa_SITEDVWA.png?raw=true)" alt="Inspeção do Formulário DVWA" width="850">
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/6-medusa_SITEDVWA.png?raw=true" alt="Construção das Wordlists" width="850">
+
 
 #### 2. Diagnóstico de Falsos Positivos e Limitações do Medusa
 Durante os testes iniciais na aplicação web, foram identificados dois comportamentos críticos do **Medusa v2.3**:
 1. **Incompatibilidade de módulo (`-M http` vs. `-M web-form`):** O módulo `-M http` destina-se à autenticação *HTTP Basic Auth*. Ao passar parâmetros de formulário web (`PAGE:`, `FORM:`, `FAIL=`), o Medusa gera `WARNING: Invalid method`, ignora as regras de negação e marca **todas** as combinações como `[SUCCESS]` (falso positivo generalizado, incluindo usuários inexistentes como `cavaki`).
 2. **Redirecionamentos `HTTP 302` e Sessão (`PHPSESSID`):** O módulo `-M web-form` não segue redirecionamentos `302 Found` automaticamente. Sem um cookie de sessão válido (`PHPSESSID`) e o nível configurado como `security=low`, o servidor redireciona todas as requisições para `login.php`, gerando erro `302` ou falsos positivos.
 
-<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/7%20-%20Medusa_DVWA.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/7%20-%20Medusa_DVWA.png?raw=true)" alt="Falso Positivo no Módulo HTTP" width="850">
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/7-Medusa_DVWA.png?raw=true" alt="Construção das Wordlists" width="850">
 
-<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/MedusaDVWASUCESSO_erro.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/MedusaDVWASUCESSO_erro.png?raw=true)" alt="Diagnóstico de Invalid Method no Medusa" width="850">
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/MedusaDVWASUCESSO_erro.png?raw=true" alt="Construção das Wordlists" width="850">
 
 #### 3. Solução Técnica: Automação de Sessão (`curl`) + Módulo `web-form`
 Para eliminar os falsos positivos e auditar corretamente o endpoint de Brute Force do DVWA (`/dvwa/vulnerabilities/brute/index.php`), o fluxo foi estruturado em duas etapas:
