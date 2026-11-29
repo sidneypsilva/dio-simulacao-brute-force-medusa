@@ -16,13 +16,13 @@ dio-simulacao-brute-force-medusa/
 │   ├── users.txt
 │   └── pass.txt
 └── images/
-    ├── 1 - testedeconexaocomalvo.png
-    ├── 2 - scanNMP_Resultadoportasopen.png
-    ├── 3 - Wordlists1e8.png
-    ├── 4 - Medusauserelogin _FTP.png
-    ├── 5 - acessoaoFTP_medusa.png
-    ├── 6 - medusa_SITEDVWA.png
-    ├── 7 - Medusa_DVWA.png
+    ├── 1-testedeconexaocomalvo.png
+    ├── 2-scanNMP_Resultadoportasopen.png
+    ├── 3-Wordlists1e8.png
+    ├── 4-Medusauserelogin_FTP.png
+    ├── 5-acessoaoFTP_medusa.png
+    ├── 6-medusa_SITEDVWA.png
+    ├── 7-Medusa_DVWA.png
     ├── MedusaDVWASUCESSO_erro.png
     └── MedusaDVWASUCESSOphpsessid.png
 
