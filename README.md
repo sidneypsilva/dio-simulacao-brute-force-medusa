@@ -1,3 +1,4 @@
+```markdown
 # 🛡️ Simulação de Testes de Força Bruta com Medusa e Kali Linux
 
 Projeto prático desenvolvido para o desafio do bootcamp **Santander Cibersegurança do Zero à Prática** da [Digital Innovation One (DIO)](https://www.dio.me/). O repositório documenta a montagem de um laboratório virtualizado isolado, a criação de wordlists personalizadas, a auditoria de autenticação em serviços legados e aplicações web (FTP, DVWA e SMB), o diagnóstico e tratamento de falsos positivos e as medidas de mitigação recomendadas.
@@ -24,9 +25,9 @@ dio-simulacao-brute-force-medusa/
     ├── 7 - Medusa_DVWA.png
     └── MedusaDVWASUCESSOphpsessid_2.png
 
+```
 
 ---
-
 
 ## 🏗️ 1. Ambiente com Kali Linux e Metasploitable 2
 
@@ -175,5 +176,3 @@ Desenvolvido por **Sidney Pereira da Silva**
 ```
 
 ```
-
-
