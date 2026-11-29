@@ -49,7 +49,7 @@ Para executar testes rápidos, controlados e sem sobrecarga nas máquinas virtua
 * **`wordlists/pass.txt`:** `123456`, `ppassword`, `password`, `admin`, `msfadmin`, `admin5639`
 
 <img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3-Wordlists1e8.png?raw=true" alt="Construção das Wordlists" width="850">
----
+
 
 ## 🔍 3. Cenários de Ataque e Validação de Acesso
 
@@ -65,7 +65,6 @@ Para executar testes rápidos, controlados e sem sobrecarga nas máquinas virtua
 * **Validação de Acesso:** O acesso foi confirmado conectando diretamente ao servidor via cliente FTP (`ftp 192.168.56.101`), obtendo a resposta `230 Login successful.`:
 
 <img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/5-acessoaoFTP_medusa.png?raw=true" alt="Construção das Wordlists" width="850">
----
 
 ### Cenário B — Ataques de Força Bruta em Formulários de Login Web (DVWA — Porta 80)
 
