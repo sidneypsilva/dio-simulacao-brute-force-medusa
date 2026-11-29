@@ -115,12 +115,37 @@ Para eliminar os falsos positivos e auditar corretamente o endpoint de Brute For
 
 ---
 
-### Cenário C — Ataque em Cadeia: Enumeração SMB e Password Spraying (Portas 139/445) *(Em andamento)*
-* **Próxima etapa:**
-  * Enumeração de usuários locais via sessões nulas (`enum4linux`).
-  * Criação de wordlist direcionada com as contas enumeradas.
-  * Execução de *Password Spraying* com Medusa (`-M smbnt`).
-  * Validação de acesso aos compartilhamentos utilizando `smbclient`.
+### Cenário C — Ataque em Cadeia: Enumeração SMB e Password Spraying (Portas 139/445)
+
+#### 1. Simulando um Cenário Corporativo Mal Configurado (`enum4linux`)
+Em servidores Samba que permitem sessões nulas (*Null Sessions*, com `Username: ''` e `Password: ''`), é possível consultar informações internas do domínio/workgroup e enumerar contas sem autenticação prévia:
+* **Execução:** `enum4linux -a 192.168.56.101 | tee enum4_output.txt`
+
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/enum4linux.png?raw=true" alt="Enumeração SMB com enum4linux" width="850">
+
+* **Extração de Usuários via RID Cycling:** A técnica de *RID Cycling* revelou contas de sistema/serviço (`postgres`, `mysql`, `tomcat55`, `ftp`, `proftpd`, `sshd`, `telnetd`, `www-data`, `root`) e contas interativas válidas (`msfadmin`, `user`, `service`):
+
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/listadorelatorioenum4.png?raw=true" alt="Relatório de Usuários Enumerados via enum4linux" width="850">
+
+#### 2. Criando uma Lista Direcionada de Usuários e Senhas (`Password Spraying`)
+Para evitar ruído excessivo e bloqueio de contas (*Account Lockout*), foram criadas duas listas enxutas e direcionadas para *Password Spraying* (testar poucas senhas comuns contra os usuários reais identificados):
+* **Usuários alvo (`smb_users.txt`):** `user`, `msfadmin`, `admin` (e `service`)
+* **Senhas comuns (`senhas_spray.txt`):** `123456`, `admin`, `msfadmin`, `Welcome123`
+
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/WordlistsSBM.png?raw=true" alt="Criação das Wordlists SMB" width="850">
+
+#### 3. Executando Password Spraying com Medusa (`-M smbnt`)
+Utilizando o módulo `-M smbnt` com controle de threads (`-t 2 -T50`), o Medusa validou a combinação `msfadmin` / `msfadmin` com permissão administrativa no compartilhamento `ADMIN$`:
+* **Execução:** `medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T50`
+* **Resultado:** `ACCOUNT FOUND: [smbnt] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUCCESS (ADMIN$ - Access Allowed)]`
+
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/ataquemesdusasmbnt.png?raw=true" alt="Password Spraying SMB com Medusa" width="850">
+
+#### 4. Testando o Acesso Utilizando `smbclient`
+Com a credencial obtida, realizou-se a autenticação no serviço Samba 3.0.20-Debian (`WORKGROUP\msfadmin`), confirmando a enumeração dos compartilhamentos disponíveis (`print$`, `tmp`, `opt`, `IPC$`, `ADMIN$` e o diretório pessoal `msfadmin`):
+* **Execução:** `smbclient -L //192.168.56.101 -U msfadmin`
+
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/resultadoataqueSMBC.png?raw=true" alt="Validação de Compartilhamentos com smbclient" width="850">
 
 ---
 
