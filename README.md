@@ -13,20 +13,25 @@ dio-simulacao-brute-force-medusa/
 ├── README.md
 ├── wordlists/
 │   ├── users.txt
-│   └── pass.txt
+│   ├── pass.txt
+│   ├── smb_users.txt
+│   └── senhas_spray.txt
 └── images/
-    ├── 1 - testedeconexaocomalvo.png
-    ├── 2 - scanNMP_Resultadoportasopen.png
-    ├── 3 - Wordlists1e8.png
-    ├── 4 - Medusauserelogin _FTP.png
-    ├── 5 - acessoaoFTP_medusa.png
-    ├── 6 - medusa_SITEDVWA.png
-    ├── 7 - Medusa_DVWA.png
+    ├── 1-testedeconexaocomalvo.png
+    ├── 2-scanNMP_Resultadoportasopen.png
+    ├── 3-Wordlists1e8.png
+    ├── 4-Medusauserelogin_FTP.png
+    ├── 5-acessoaoFTP_medusa.png
+    ├── 6-medusa_SITEDVWA.png
+    ├── 7-Medusa_DVWA.png
     ├── MedusaDVWASUCESSO_erro.png
-    └── MedusaDVWASUCESSOphpsessid.png
-
+    ├── MedusaDVWASUCESSOphpsessid.png
+    ├── enum4linux.png
+    ├── listadorelatorioenum4.png
+    ├── WordlistsSBM.png
+    ├── ataquemesdusasmbnt.png
+    └── resultadoataqueSMBC.png
 ```
-
 ---
 
 ## 🏗️ 1. Ambiente com Kali Linux e Metasploitable 2
