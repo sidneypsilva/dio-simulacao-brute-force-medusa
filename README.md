@@ -37,8 +37,8 @@ Com a comunicação confirmada, foi executada a enumeração de portas e versõe
 * **80/tcp (`open`):** `Apache httpd 2.2.8` (HTTP / DVWA)
 * **139/tcp e 445/tcp (`open`):** `Samba smbd 3.X - 4.X` (SMB / NetBIOS)
 
-<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/2-scanNMAP_Resultadoportasopen.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/2-scanNMAP_Resultadoportasopen.png?raw=true)" alt="Scan Nmap Portas Abertas" width="850">
 <img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/2-scanNMAP_Resultadoportasopen.png?raw=true" alt="Scan Nmap Portas Abertas" width="850">
+
 ---
 
 ## 📂 2. Criação de Wordlists (`users.txt` e `pass.txt`)
@@ -48,8 +48,8 @@ Para executar testes rápidos, controlados e sem sobrecarga nas máquinas virtua
 * **`wordlists/users.txt`:** `user`, `msfadmin`, `admin`, `nadmin`, `root`, `cavaki`
 * **`wordlists/pass.txt`:** `123456`, `ppassword`, `password`, `admin`, `msfadmin`, `admin5639`
 
-<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3%20-%20Wordlists1e8.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3%20-%20Wordlists1e8.png?raw=true)" alt="Construção das Wordlists" width="850">
-
+<img src="[https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3-Wordlists1e8.png?raw=true](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3%20-%20Wordlists1e8.png?raw=true)" alt="Construção das Wordlists" width="850">
+<img src="https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa/blob/main/images/3-Wordlists1e8.png?raw=true" alt="Construção das Wordlists" width="850">
 ---
 
 ## 🔍 3. Cenários de Ataque e Validação de Acesso
