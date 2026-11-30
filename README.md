@@ -179,5 +179,9 @@ Para proteger ambientes corporativos reais contra os vetores analisados neste la
 ---
 
 ## 👨‍💻 Autor
-Desenvolvido por **Sidney Pereira da Silva**  
-🔗 [GitHub](https://github.com/sidneypsilva)
+Desenvolvido por **Sidney Pereira da Silva**.
+
+Laboratório prático desenvolvido com 🛡️ e foco em segurança ofensiva/defensiva durante o bootcamp *[**Santander Cibersegurança do Zero à Prática**](https://app.santanderopenacademy.com/pt-BR/program/ciberseguranca-do-zero-a-pratica) da [**Digital Innovation One (DIO)**](https://www.dio.me/).
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sidneypsilva)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=flat&logo=github&logoColor=white)](https://github.com/sidneypsilva/dio-simulacao-brute-force-medusa)
