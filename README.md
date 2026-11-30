@@ -1,5 +1,14 @@
 # 🛡️ Simulação de Testes de Força Bruta com Medusa e Kali Linux
 
+![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
+![Medusa](https://img.shields.io/badge/Medusa-v2.3-B22222?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![Nmap](https://img.shields.io/badge/Nmap-Network_Scan-0E83CD?style=for-the-badge&logo=wireshark&logoColor=white)
+![Metasploitable 2](https://img.shields.io/badge/Metasploitable_2-Target_Lab-1E1E1E?style=for-the-badge&logo=linux&logoColor=FCC624)
+![DVWA](https://img.shields.io/badge/DVWA-Web_Pentest-D9534F?style=for-the-badge&logo=owasp&logoColor=white)
+![SMB & FTP](https://img.shields.io/badge/Protocolos-FTP_%7C_HTTP_%7C_SMB-2E7D32?style=for-the-badge)
+![Santander Open Academy](https://img.shields.io/badge/Santander_Cibersegurança-EC0000?style=for-the-badge)
+![DIO Bootcamp](https://img.shields.io/badge/DIO-0073E6?style=for-the-badge)
+
 Projeto prático desenvolvido para o desafio do bootcamp [**Santander Cibersegurança do Zero à Prática**](https://app.santanderopenacademy.com/pt-BR/program/ciberseguranca-do-zero-a-pratica) da [**Digital Innovation One (DIO)**](https://www.dio.me/). O repositório documenta a montagem de um laboratório virtualizado isolado, a criação de wordlists personalizadas, a auditoria de autenticação em serviços legados e aplicações web (FTP, DVWA e SMB), o diagnóstico e tratamento de falsos positivos e as medidas de mitigação recomendadas.
 
 > **⚠️ Aviso Legal:** Todos os testes, comandos e evidências registrados neste repositório foram realizados exclusivamente em ambiente virtualizado, isolado (rede *Host-Only*) e controlado para fins estritamente educacionais e de estudo em segurança defensiva.
